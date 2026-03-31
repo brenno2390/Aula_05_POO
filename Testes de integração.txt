@@ -1,0 +1,89 @@
+1 - Os testes de integração são feitos para analisar diferentes modulos de um sistema e testalos como funcionam os componentes em conjunto, tendo uma melhor comunicação entre as partes sem falhas pela integração. Podem ser vertical ou horizontal.
+
+2- O teste unitario foca em testar pequenas partes do sistema, para verificar cada parte do codigo de forma individual.
+No caso do teste de integração, seria testar o sistema como um todo, suas comunicações para verificar se as integrações que o sistema faz entre os modulos especificos
+
+3- não, os testes de integração podem ser feitos também manualmente, normalmente feitos em pequenos e medios sistemas, onde seria mais eficiente fazer testes manuais do que criar o teste automatizado
+
+4- são exenciais para garantir que os diferentes modulos de um sistema funcione corretamente e que comunique entre si
+
+5- um deles é perda ou corrupção de dados, por falhas de comunicação, erros de comunicação, entre outros. Outro problema identificado é o Resultado divergente entre  geralmente devido a erros de cálculo, dados incorretos ou falhas na comunicação
+
+6- Identificação dos módulos: compreender quais partes do sistema serão integradas
+e como se relacionam.
+● Definição dos cenários de teste: determinar quais funcionalidades e interações
+serão avaliadas.
+● Criação dos casos de teste: estabelecer dados de entrada e resultados esperados
+para cada cenário.
+● Execução dos testes: aplicar os testes e monitorar o comportamento do sistema.
+● Validação dos resultados: comparar os resultados obtidos com os esperados.
+● Documentação: registrar os testes realizados, seus resultados e eventuais
+problemas encontrados.
+
+7- 
+ntegração Vertical: A empresa assume o controle de diferentes etapas da cadeia produtiva, como produzir sua própria matéria-prima ou ter lojas próprias.
+Integração Horizontal: A empresa expande sua atuação adquirindo ou fundindo-se com concorrentes que oferecem o mesmo tipo de produto ou serviço.
+
+8- Diferente da integração horizontal (que validaria a comunicação entre microserviços no mesmo nível), a integração vertical testa a pilha tecnológica de ponta a ponta (o "pipe"), garantindo que as camadas de Controller, Service e Repository funcionem em harmonia para processar e persistir os dados no Banco.
+ 
+9- A integração de interfaces na POO valida se a comunicação entre diferentes componentes respeita um contrato (interface) pré-definido. Ela garante que uma camada (como o Service) interaja com a abstração sem se preocupar com a implementação real, assegurando o desacoplamento.
+
+10- 
+
+11- 
+
+a) Integração Horizontal: Pois ocorre entre componentes do mesmo nível lógico (camada de serviço).
+
+b) Deixaria de ser horizontal se o PedidoService chamasse diretamente o Banco de Dados (integração vertical) ou uma API externa (integração de sistemas).
+
+12. Sistema → API externa de pagamento
+
+Integração de Sistemas: Representa a comunicação entre dois softwares independentes. É crítica pois envolve protocolos de rede, latência e contratos de terceiros que você não controla.
+
+13-
+
+É a prática de reexecutar testes de integração após mudanças no código. Importância: Garante que uma nova funcionalidade ou correção de bug não quebrou as comunicações existentes que já estavam funcionando.
+
+14- PedidoRepository implementa IPedidoRepository
+
+Integração de Interfaces: Justifica-se por validar se a implementação concreta adere fielmente ao contrato (assinaturas, tipos de retorno e exceções) definido pela interface na POO.
+
+15- Pela Pirâmide de Testes: eles são mais lentos, caros para manter e difíceis de depurar. Testes unitários devem ser a base por serem rápidos e fornecerem feedback instantâneo sobre a lógica.
+
+16-O sistema pode sofrer com erros de comunicação entre camadas, falhas em queries SQL, ou quebras de contrato com APIs que os mocks unitários não capturam.
+
+17-Serviços (como microsserviços) são componentes de um sistema. Porém, uma integração de sistema pode envolver coisas que não são "serviços", como integração via banco de dados compartilhado ou troca de arquivos TXT/CSV.
+
+18-
+
+Integração Vertical: Do Controller ao Banco de Dados.
+
+Integração de Sistemas: Chamada para a API externa de pagamento.
+
+19-
+
+Mockadas: Simulam o comportamento (rápidas, não testam o mundo real).
+
+Reais: Usam o banco/API de fato (lentas, mas validam a configuração real).
+
+Impacto: O uso de dependências reais torna o teste de integração mais fiel ("sujo"), enquanto mocks o tornam mais rápido e isolado.
+
+20-
+
+Repetibilidade: Rodar os mesmos testes complexos a cada deploy.
+
+Confiança: Garantir que o fluxo de negócio ponta a ponta está íntegro.
+
+Economia: Detectar erros de infraestrutura antes de chegarem à produção.
+
+21- Não. Embora testem o fluxo, eles não cobrem todas as variações lógicas (caminhos de exceção) de forma eficiente. Além disso, o tempo de execução tornaria o ciclo de desenvolvimento insuportavelmente lento.
+
+22- Motivos: Instabilidade na rede, API fora do ar (timeout), mudança no contrato da API sem aviso ou problemas de autenticação/token expirado.
+
+23- Arquitetura e qualidade dos testes
+
+Camadas bem definidas permitem isolar o que deve ser testado. Se a arquitetura for "espaguete", o teste de integração se torna impossível de configurar pois tudo está acoplado, gerando testes frágeis e difíceis de manter.
+
+24- Não. Eles são complementares. O unitário foca no "como a lógica funciona", o de integração foca no "como os componentes trabalham juntos".
+
+25- Gerenciamento de Estado/Ambiente: Garantir que o banco de dados esteja sempre no estado esperado antes de cada teste e lidar com o "não-determinismo" de sistemas externos.
