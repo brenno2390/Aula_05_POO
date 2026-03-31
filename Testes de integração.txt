@@ -28,21 +28,17 @@ Integração Horizontal: A empresa expande sua atuação adquirindo ou fundindo-
  
 9- A integração de interfaces na POO valida se a comunicação entre diferentes componentes respeita um contrato (interface) pré-definido. Ela garante que uma camada (como o Service) interaja com a abstração sem se preocupar com a implementação real, assegurando o desacoplamento.
 
-10- 
+10- Testes de integração são mais lentos que testes unitários porque envolvem componentes múltiplos, como bancos de dados reais, APIs de terceiros e sistemas de arquivos, em vez de isolar o código como o teste unitario
 
-11- 
-
-a) Integração Horizontal: Pois ocorre entre componentes do mesmo nível lógico (camada de serviço).
+11- a) Integração Horizontal: Pois ocorre entre componentes do mesmo nível lógico (camada de serviço).
 
 b) Deixaria de ser horizontal se o PedidoService chamasse diretamente o Banco de Dados (integração vertical) ou uma API externa (integração de sistemas).
 
-12. Sistema → API externa de pagamento
+12- Sistema → API externa de pagamento
 
 Integração de Sistemas: Representa a comunicação entre dois softwares independentes. É crítica pois envolve protocolos de rede, latência e contratos de terceiros que você não controla.
 
-13-
-
-É a prática de reexecutar testes de integração após mudanças no código. Importância: Garante que uma nova funcionalidade ou correção de bug não quebrou as comunicações existentes que já estavam funcionando.
+13- É a prática de reexecutar testes de integração após mudanças no código. Importância: Garante que uma nova funcionalidade ou correção de bug não quebrou as comunicações existentes que já estavam funcionando.
 
 14- PedidoRepository implementa IPedidoRepository
 
